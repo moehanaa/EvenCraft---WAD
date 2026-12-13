@@ -1,0 +1,11 @@
+App\Models\User::create(['name' => 'Nama Anda', 'email' => 'anda@gmail.com', 'password' => 'password123', 'role' => 'admin']);
+
+$user = App\Models\User::where('email', 'admin@eventcraft.com')->first();
+$user->email = 'gmail baru';
+$user->save();
+
+$user = App\Models\User::where('email', 'admin@eventcraft.com')->first();
+$user->password = 'password baru';
+$user->save();
+
+$env:Path += ";C:\Program Files\nodejs"; npx cloudflared tunnel --url http://127.0.0.1:8000

@@ -1,0 +1,32 @@
+<?php
+
+namespace App\Providers;
+
+use Illuminate\Support\Facades\URL;
+use Illuminate\Support\ServiceProvider;
+
+class AppServiceProvider extends ServiceProvider
+{
+    /**
+     * Register any application services.
+     */
+    public function register(): void
+    {
+        //
+    }
+
+    /**
+     * Bootstrap any application services.
+     */
+    public function boot(): void
+    {
+        // Deteksi jika diakses melalui Cloudflare Tunnel / Ngrok (HTTPS)
+        if (
+            str_contains(request()->getHost(), 'ngrok') ||
+            (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https') ||
+            (request()->header('x-forwarded-proto') === 'https')
+        ) {
+            URL::forceScheme('https');
+        }
+    }
+}
